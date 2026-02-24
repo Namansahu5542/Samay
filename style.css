@@ -1,0 +1,116 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #d7d7d7, #f0f0f0, #b0b0b0, #dedede);
+}
+
+.structure {
+    width: 34%;
+    height: 60%;
+    max-width: 500px;
+    max-height: 500px;
+    min-width: 250px;
+    min-height: 250px;
+}
+
+.hour-hand {
+    width: 50%;
+    transform-origin: 100%;
+    position: absolute;
+    border: 2px solid black;
+    border-radius: 5px;
+    transform: rotate(90deg);
+    transition: all 3600s steps(60, end) 0s;
+
+}
+
+.minute-hand {
+    width: 40%;
+    transform-origin: 100%;
+    position: absolute;
+    border: 1px solid black;
+    transform: rotate(90deg);
+    border-radius: 5px;
+    margin-left: 3rem;
+    transition: all .17s steps(60, end) 0s;
+}
+
+.seconds-hand {
+    width: 30%;
+    transform-origin: 100%;
+    position: absolute;
+    border: 1px solid rgb(59, 48, 48);
+    border-radius: 5px;
+    margin-left: 6.3rem;
+    transition: all .07s steps(60, end) 0s;
+    transform: rotate(90deg);
+}
+
+
+figure {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+}
+
+figure img {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    transform: scale(1.2);
+    opacity: 0.6;
+    box-shadow: 5px 5px 5px 5px #dedede;
+}
+
+
+@media (max-width: 768px) {
+    .structure {
+        width: 60%;
+        height: 50%;
+    }
+
+    .hour-hand {
+        border-width: 1.5px;
+    }
+
+    .minute-hand {
+        margin-left: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .structure {
+        width: 80%;
+        height: 40%;
+    }
+
+    .hour-hand,
+    .minute-hand {
+        border-width: 1px;
+    }
+
+    figure img {
+        transform: scale(1);
+        box-shadow: 3px 3px 3px #ccc;
+    }
+}
